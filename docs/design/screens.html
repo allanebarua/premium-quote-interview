@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel cover: screen mockups</title>
+    <link rel="stylesheet" href="../../web/src/assets/main.css" />
+    <style>
+      /* Copies of scoped styles from App.vue, FormField.vue and StatusBadge.vue, so the mockup matches. */
+      .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--color-primary); color: #fff; }
+      .brand { display: flex; align-items: center; gap: 0.5rem; color: inherit; font-weight: 700; text-decoration: none; }
+      .topbar nav { display: flex; gap: 1rem; }
+      .topbar nav a { color: rgb(255 255 255 / 0.85); text-decoration: none; }
+      .topbar nav a.active { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+      .field { display: grid; gap: 0.35rem; }
+      .field label { font-weight: 600; font-size: 0.9rem; }
+      .field--invalid input { border-color: var(--color-danger); }
+      .field__error { color: var(--color-danger); font-size: 0.85rem; }
+      .field__hint { color: var(--color-muted); font-size: 0.85rem; }
+      .badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+      .badge--neutral { background: #e5e7eb; color: #374151; }
+      .badge--info { background: #dbeafe; color: #1e40af; }
+      .badge--success { background: #dcfce7; color: #166534; }
+      .badge--warning { background: #fef3c7; color: #92400e; }
+
+      /* Mockup-only: labels between screens. */
+      .mock-label { margin: 2.5rem 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-muted); }
+      .mock-label:first-of-type { margin-top: 0.5rem; }
+      .mock-frame { border: 2px dashed var(--color-border); border-radius: var(--radius); overflow: hidden; background: var(--color-background); }
+
+      /* Candidates for the real screens. */
+      h1 { font-size: 1.4rem; }
+      h2 { font-size: 1.05rem; }
+      .muted { color: var(--color-muted); }
+      .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .regions { display: grid; gap: 0.5rem; grid-template-columns: 1fr; border: none; padding: 0; }
+      @media (min-width: 640px) { .regions { grid-template-columns: repeat(3, 1fr); } }
+      .regions legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+      .region { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; cursor: pointer; }
+      .region input { width: auto; margin-top: 0.3rem; }
+      .region.selected { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+      .region small { display: block; color: var(--color-muted); }
+      .form-error { padding: 0.75rem; border-radius: var(--radius); background: #fee2e2; color: #991b1b; font-size: 0.9rem; }
+      dl.summary { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; }
+      dl.summary dt { color: var(--color-muted); }
+      .price { text-align: center; padding: 1.25rem var(--space); }
+      .price .amount { font-size: 2rem; font-weight: 700; color: var(--color-primary-dark); }
+      .price .sum { font-variant-numeric: tabular-nums; color: var(--color-muted); }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .actions button { flex: 1 1 10rem; }
+      .notice { padding: 0.75rem var(--space); border-radius: var(--radius); }
+      .notice--success { background: #dcfce7; color: #166534; }
+      .notice--warning { background: #fef3c7; color: #92400e; }
+      .notice--neutral { background: #e5e7eb; color: #374151; }
+      .policy-no { font-size: 1.3rem; font-weight: 700; font-family: ui-monospace, monospace; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .empty { text-align: center; padding: 2rem var(--space); }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Travel cover: screen mockups</h1>
+      <p class="muted">Static mockup of docs/contract.md. "Today" is 30 Nov 2026. Narrow the window to see the phone layout.</p>
+
+      <!-- ───────────── 1. Get a quote ───────────── -->
+      <p class="mock-label">1 · Get a quote · <code>/</code></p>
+      <div class="mock-frame">
+        <header class="topbar">
+          <a class="brand" href="#"><img src="../../web/public/logo.svg" alt="" width="28" height="28" /><span>Travel Cover</span></a>
+          <nav><a class="active" href="#">Get a quote</a><a href="#">Policies</a></nav>
+        </header>
+        <main class="container">
+          <form class="card stack" onsubmit="return false">
+            <div>
+              <h1>Get a travel quote</h1>
+              <p class="muted">You'll see your price straight away. Quotes can be bought for 7 days.</p>
+            </div>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" value="Wanjiru Kamau" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input id="dob" type="date" value="1958-03-14" max="2026-11-29" />
+            </div>
+
+            <div class="grid">
+              <div class="field">
+                <label for="start">Trip starts</label>
+                <input id="start" type="date" value="2026-12-10" min="2026-11-30" />
+              </div>
+              <div class="field">
+                <label for="end">Trip ends</label>
+                <input id="end" type="date" value="2026-12-19" min="2026-12-11" aria-describedby="end-hint" />
+                <p id="end-hint" class="field__hint">10 days, counting both start and end dates</p>
+              </div>
+            </div>
+
+            <fieldset class="regions">
+              <legend>Where are you going?</legend>
+              <label class="region"><input type="radio" name="region" /><span>Africa<small>KES 150 / day</small></span></label>
+              <label class="region selected"><input type="radio" name="region" checked /><span>Europe<small>KES 350 / day</small></span></label>
+              <label class="region"><input type="radio" name="region" /><span>Worldwide<small>KES 600 / day</small></span></label>
+            </fieldset>
+
+            <p class="muted" style="font-size: 0.85rem">Travellers aged 65 or over on the start date pay 1.5× the daily rate.</p>
+
+            <div><button type="submit">Get quote</button></div>
+          </form>
+        </main>
+      </div>
+
+      <p class="mock-label">1b · Get a quote: validation errors from the API</p>
+      <div class="mock-frame">
+        <main class="container">
+          <form class="card stack" onsubmit="return false">
+            <h1>Get a travel quote</h1>
+            <div class="field field--invalid">
+              <label for="name2">Full name</label>
+              <input id="name2" value="" />
+              <p class="field__error" role="alert">Name is required</p>
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label for="start2">Trip starts</label>
+                <input id="start2" type="date" value="2026-12-10" />
+              </div>
+              <div class="field field--invalid">
+                <label for="end2">Trip ends</label>
+                <input id="end2" type="date" value="2026-12-10" />
+                <p class="field__error" role="alert">End date must be after the start date</p>
+              </div>
+            </div>
+            <p class="muted">… other fields unchanged …</p>
+            <p class="form-error" role="alert">Please fix the highlighted fields.</p>
+            <div><button type="submit" disabled>Getting quote…</button></div>
+          </form>
+        </main>
+      </div>
+
+      <!-- ───────────── 2. Your quote ───────────── -->
+      <p class="mock-label">2 · Your quote · <code>/quotes/1</code> · Quoted, age 65+ surcharge</p>
+      <div class="mock-frame">
+        <header class="topbar">
+          <a class="brand" href="#"><img src="../../web/public/logo.svg" alt="" width="28" height="28" /><span>Travel Cover</span></a>
+          <nav><a href="#">Get a quote</a><a href="#">Policies</a></nav>
+        </header>
+        <main class="container stack">
+          <div class="title-row">
+            <h1>Your quote</h1>
+            <span class="badge badge--info">Quoted</span>
+          </div>
+
+          <div class="card price">
+            <p class="muted">Premium to pay</p>
+            <p class="amount">KES 5,250.00</p>
+            <p class="sum">KES 350.00 × 10 days × 1.5 (age 65+)</p>
+          </div>
+
+          <div class="grid">
+            <section class="card stack">
+              <h2>Traveller</h2>
+              <dl class="summary">
+                <dt>Name</dt><dd>Wanjiru Kamau</dd>
+                <dt>Born</dt><dd>14 Mar 1958</dd>
+                <dt>Age at start</dt><dd>68</dd>
+              </dl>
+            </section>
+            <section class="card stack">
+              <h2>Trip</h2>
+              <dl class="summary">
+                <dt>Region</dt><dd>Europe</dd>
+                <dt>Dates</dt><dd>10 Dec – 19 Dec 2026</dd>
+                <dt>Length</dt><dd>10 days</dd>
+              </dl>
+            </section>
+          </div>
+
+          <p class="muted">Valid until <strong>7 Dec 2026, 12:00</strong> · 7 days left</p>
+
+          <div class="actions">
+            <button type="button">Buy for KES 5,250.00</button>
+            <button type="button" class="secondary">Cancel quote</button>
+          </div>
+        </main>
+      </div>
+
+      <p class="mock-label">2b · Your quote · Expired</p>
+      <div class="mock-frame">
+        <main class="container stack">
+          <div class="title-row">
+            <h1>Your quote</h1>
+            <span class="badge badge--warning">Expired</span>
+          </div>
+          <div class="notice notice--warning">
+            This quote expired on <strong>27 Nov 2026, 14:20</strong>. Quotes can only be bought within 7 days of being created.
+          </div>
+          <div class="card price">
+            <p class="muted">Premium quoted</p>
+            <p class="amount">KES 1,200.00</p>
+            <p class="sum">KES 150.00 × 8 days</p>
+          </div>
+          <p class="muted">Otieno Ochieng · Africa · 5 Jan – 12 Jan 2027</p>
+          <div class="actions">
+            <button type="button">Get a new quote</button>
+            <button type="button" class="secondary">Cancel quote</button>
+          </div>
+        </main>
+      </div>
+
+      <p class="mock-label">2c · Your quote · Bought</p>
+      <div class="mock-frame">
+        <main class="container stack">
+          <div class="title-row">
+            <h1>Your policy</h1>
+            <span class="badge badge--success">Bought</span>
+          </div>
+          <div class="notice notice--success stack" style="gap: 0.25rem">
+            <span>You're covered. Your policy number:</span>
+            <span class="policy-no">TRV-2026-3</span>
+            <span>Bought 28 Nov 2026, 10:05 · Paid KES 12,600.00</span>
+          </div>
+          <div class="card">
+            <dl class="summary">
+              <dt>Traveller</dt><dd>Amina Hassan (41)</dd>
+              <dt>Region</dt><dd>Worldwide</dd>
+              <dt>Dates</dt><dd>15 Dec 2026 – 4 Jan 2027 (21 days)</dd>
+              <dt>Premium</dt><dd>KES 600.00 × 21 days = KES 12,600.00</dd>
+            </dl>
+          </div>
+          <p><a href="#">View all policies</a></p>
+        </main>
+      </div>
+
+      <p class="mock-label">2d · Your quote · Cancelled</p>
+      <div class="mock-frame">
+        <main class="container stack">
+          <div class="title-row">
+            <h1>Your quote</h1>
+            <span class="badge badge--neutral">Cancelled</span>
+          </div>
+          <div class="notice notice--neutral">You cancelled this quote on 30 Nov 2026, 11:42. Nothing was charged.</div>
+          <p class="muted">Wanjiru Kamau · Europe · 10 Dec – 19 Dec 2026 · KES 5,250.00</p>
+          <div><button type="button">Get a new quote</button></div>
+        </main>
+      </div>
+
+      <!-- ───────────── 3. Policies ───────────── -->
+      <p class="mock-label">3 · Policies · <code>/policies</code></p>
+      <div class="mock-frame">
+        <header class="topbar">
+          <a class="brand" href="#"><img src="../../web/public/logo.svg" alt="" width="28" height="28" /><span>Travel Cover</span></a>
+          <nav><a href="#">Get a quote</a><a class="active" href="#">Policies</a></nav>
+        </header>
+        <main class="container stack">
+          <div class="title-row">
+            <h1>Bought policies</h1>
+            <span class="muted">2 policies</span>
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr><th>Policy</th><th>Traveller</th><th>Region</th><th>Trip</th><th class="num">Days</th><th class="num">Premium</th><th>Bought</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><a href="#">TRV-2026-4</a></td><td>Peter Mwangi</td><td>Africa</td><td>5 – 9 Dec 2026</td><td class="num">5</td><td class="num">KES 1,125.00</td><td>29 Nov 2026</td></tr>
+                <tr><td><a href="#">TRV-2026-3</a></td><td>Amina Hassan</td><td>Worldwide</td><td>15 Dec 2026 – 4 Jan 2027</td><td class="num">21</td><td class="num">KES 12,600.00</td><td>28 Nov 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+
+      <p class="mock-label">3b · Policies · Empty</p>
+      <div class="mock-frame">
+        <main class="container">
+          <div class="card empty stack">
+            <p>No policies bought yet.</p>
+            <p><a href="#">Get a quote</a></p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

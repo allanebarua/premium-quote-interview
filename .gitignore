@@ -1,0 +1,8 @@
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
