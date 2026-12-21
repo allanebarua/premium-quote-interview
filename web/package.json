@@ -18,7 +18,7 @@
     "gen:icons": "pwa-assets-generator"
   },
   "dependencies": {
-    "pinia": "^4.0.3",
+    "pinia": "^4.1.1",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
